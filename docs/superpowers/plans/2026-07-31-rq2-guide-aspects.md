@@ -18,6 +18,36 @@
 - **Development sample:** `SAMPLE_SIZE` pinned per Task 0. **Reporting sample:** 40,000 per Task 9.
 - **The test split is scored once** for RQ2, in Task 9. All RQ2 development runs on val.
 - **Aspects are write-time** — a deterministic function of the review's own text — so they are `[WT]`-eligible.
+- **GUIDE_ASPECTS vs ASPECT_COLS — decided 2026-08-02, binds Tasks 6 and 7.**
+
+  All five aspects are **features**; only three are **advice**.
+
+  ```python
+  GUIDE_ASPECTS = ["service", "price", "logistics"]   # universal across business types
+  # food, ambience -> features only
+  ```
+
+  The sample is not all restaurants — it contains movers, plumbers, opticians, salons and
+  hotels. `food = 0` on a moving company is not a gap, it is irrelevance, and the two are
+  indistinguishable to a coverage vector. Two consequences, which pull in opposite
+  directions:
+
+  | Use | Aspects | Why |
+  | :--- | :--- | :--- |
+  | ladder rung / feature block | **all 5** | irrelevance is harmless to a model — a plumber review simply has `food = 0` and the model learns it. `food` is also the highest-coverage aspect (77/100 in the labelled sample), so dropping it would discard the strongest signal. |
+  | Guide tips | **the 3** | an irrelevant tip is not weak advice, it is wrong advice: "describe the food" to a plumber's reviewer. |
+  | counterfactual (Task 6) | **the 3** | measure what you actually recommend. Splicing a food sentence into a plumber review is a nonsense intervention whose ΔP would dilute the headline toward zero. |
+
+  Accept two costs deliberately, and state them in the writeup: the Guide never suggests
+  food or ambience even to restaurant reviewers who omitted them, and the counterfactual's
+  headline rests on three aspects rather than five — two of which (`logistics`) carry the
+  weakest inter-annotator agreement (κ 0.69).
+
+  A category-conditioned version — derive per-aspect relevance from each business
+  category's coverage rate, which would recover `food` for restaurants and finally use the
+  `categories` column HEx2 declared and the notebook never touched — is the better design
+  and is explicitly **deferred**, not rejected.
+
 - **Task 6 as-built interface (authoritative).**
 
   Task 6 shipped at commit `81bedc9`. Later tasks must target these names, not the
