@@ -18,35 +18,44 @@
 - **Development sample:** `SAMPLE_SIZE` pinned per Task 0. **Reporting sample:** 40,000 per Task 9.
 - **The test split is scored once** for RQ2, in Task 9. All RQ2 development runs on val.
 - **Aspects are write-time** — a deterministic function of the review's own text — so they are `[WT]`-eligible.
-- **GUIDE_ASPECTS vs ASPECT_COLS — decided 2026-08-02, binds Tasks 6 and 7.**
+- **Aspect applicability — decided 2026-08-02, binds Tasks 6 and 7. Supersedes the
+  universal-three rule.**
 
-  All five aspects are **features**; only three are **advice**.
+  All five aspects are **features**. Which ones become **advice** is decided per business
+  **category**, from the data, at notebook runtime.
 
-  ```python
-  GUIDE_ASPECTS = ["service", "price", "logistics"]   # universal across business types
-  # food, ambience -> features only
-  ```
+  *Why not a fixed list.* `food = 0` on a moving company is irrelevance, not a gap, and a
+  coverage vector cannot tell those apart — so a blanket rule would tell a plumber's
+  reviewer to describe the food. But narrowing globally to the three universal aspects
+  (`service`, `price`, `logistics`) throws away the strongest signal we have: `food` is the
+  highest-coverage aspect in the labelled sample at **77/100**, and it is exactly the
+  aspect a restaurant reviewer most plausibly omits. Conditioning recovers it where it
+  applies and suppresses it where it does not.
 
-  The sample is not all restaurants — it contains movers, plumbers, opticians, salons and
-  hotels. `food = 0` on a moving company is not a gap, it is irrelevance, and the two are
-  indistinguishable to a coverage vector. Two consequences, which pull in opposite
-  directions:
+  *The rule.* After the detector has scored all 40,000 reviews:
 
-  | Use | Aspects | Why |
-  | :--- | :--- | :--- |
-  | ladder rung / feature block | **all 5** | irrelevance is harmless to a model — a plumber review simply has `food = 0` and the model learns it. `food` is also the highest-coverage aspect (77/100 in the labelled sample), so dropping it would discard the strongest signal. |
-  | Guide tips | **the 3** | an irrelevant tip is not weak advice, it is wrong advice: "describe the food" to a plumber's reviewer. |
-  | counterfactual (Task 6) | **the 3** | measure what you actually recommend. Splicing a food sentence into a plumber review is a nonsense intervention whose ΔP would dilute the headline toward zero. |
+  1. Explode `categories` (a comma-separated multi-label string) into individual category
+     tokens. Keep tokens with at least `MIN_CAT_REVIEWS` reviews so a rate is stable.
+  2. For each (category token, aspect), compute the share of that category's reviews whose
+     coverage vector marks the aspect present.
+  3. An aspect is **applicable** to a business if **any** of its category tokens shows a
+     coverage rate at or above `APPLICABLE_RATE`.
+  4. The Guide suggests, and the counterfactual intervenes on, only applicable aspects.
+     Everything else is features-only.
 
-  Accept two costs deliberately, and state them in the writeup: the Guide never suggests
-  food or ambience even to restaurant reviewers who omitted them, and the counterfactual's
-  headline rests on three aspects rather than five — two of which (`logistics`) carry the
-  weakest inter-annotator agreement (κ 0.69).
+  *On the two constants.* Both are cutoffs, and every hand-picked cutoff in this project has
+  so far been wrong. Do not defend them — **measure them**, exactly as `BAND_MIN_ROWS` is
+  measured: print the applicable-set at two settings and report whether any business's set
+  changes. If nothing moves, say so and the constants stop mattering. If something moves,
+  name the affected categories and treat them as undecided rather than picking a winner.
 
-  A category-conditioned version — derive per-aspect relevance from each business
-  category's coverage rate, which would recover `food` for restaurants and finally use the
-  `categories` column HEx2 declared and the notebook never touched — is the better design
-  and is explicitly **deferred**, not rejected.
+  *What this buys beyond correct advice.* `categories` is one of the six write-time inputs
+  HEx2 declares, and the notebook has never used it — it is filled to `"Unknown"` in
+  `clean_numeric` and dropped. This makes it earn its place.
+
+  *Report, do not assume.* Print the category × aspect coverage table for the largest
+  categories so a reader can see the rule's effect rather than trust it, and state the
+  count of businesses for which each aspect is applicable.
 
 - **Task 6 as-built interface (authoritative).**
 
