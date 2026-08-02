@@ -1,0 +1,802 @@
+[
+  {
+    "pos": 0,
+    "food": 0,
+    "service": 1,
+    "price": 1,
+    "logistics": 0,
+    "ambience": 0
+  },
+  {
+    "pos": 1,
+    "food": 0,
+    "service": 1,
+    "price": 1,
+    "logistics": 0,
+    "ambience": 0
+  },
+  {
+    "pos": 2,
+    "food": 1,
+    "service": 1,
+    "price": 0,
+    "logistics": 0,
+    "ambience": 0
+  },
+  {
+    "pos": 3,
+    "food": 1,
+    "service": 0,
+    "price": 0,
+    "logistics": 0,
+    "ambience": 0
+  },
+  {
+    "pos": 4,
+    "food": 1,
+    "service": 0,
+    "price": 0,
+    "logistics": 0,
+    "ambience": 1
+  },
+  {
+    "pos": 5,
+    "food": 1,
+    "service": 0,
+    "price": 0,
+    "logistics": 0,
+    "ambience": 0
+  },
+  {
+    "pos": 6,
+    "food": 1,
+    "service": 1,
+    "price": 0,
+    "logistics": 0,
+    "ambience": 1
+  },
+  {
+    "pos": 7,
+    "food": 1,
+    "service": 1,
+    "price": 0,
+    "logistics": 0,
+    "ambience": 0
+  },
+  {
+    "pos": 8,
+    "food": 1,
+    "service": 1,
+    "price": 0,
+    "logistics": 0,
+    "ambience": 1
+  },
+  {
+    "pos": 9,
+    "food": 1,
+    "service": 0,
+    "price": 0,
+    "logistics": 0,
+    "ambience": 0
+  },
+  {
+    "pos": 10,
+    "food": 0,
+    "service": 1,
+    "price": 1,
+    "logistics": 0,
+    "ambience": 0
+  },
+  {
+    "pos": 11,
+    "food": 1,
+    "service": 1,
+    "price": 1,
+    "logistics": 0,
+    "ambience": 1
+  },
+  {
+    "pos": 12,
+    "food": 0,
+    "service": 1,
+    "price": 0,
+    "logistics": 0,
+    "ambience": 1
+  },
+  {
+    "pos": 13,
+    "food": 1,
+    "service": 1,
+    "price": 0,
+    "logistics": 1,
+    "ambience": 0
+  },
+  {
+    "pos": 14,
+    "food": 1,
+    "service": 1,
+    "price": 0,
+    "logistics": 1,
+    "ambience": 0
+  },
+  {
+    "pos": 15,
+    "food": 1,
+    "service": 1,
+    "price": 1,
+    "logistics": 1,
+    "ambience": 1
+  },
+  {
+    "pos": 16,
+    "food": 1,
+    "service": 1,
+    "price": 0,
+    "logistics": 1,
+    "ambience": 0
+  },
+  {
+    "pos": 17,
+    "food": 1,
+    "service": 0,
+    "price": 0,
+    "logistics": 0,
+    "ambience": 0
+  },
+  {
+    "pos": 18,
+    "food": 1,
+    "service": 0,
+    "price": 0,
+    "logistics": 0,
+    "ambience": 0
+  },
+  {
+    "pos": 19,
+    "food": 1,
+    "service": 1,
+    "price": 1,
+    "logistics": 1,
+    "ambience": 0
+  },
+  {
+    "pos": 20,
+    "food": 1,
+    "service": 0,
+    "price": 1,
+    "logistics": 0,
+    "ambience": 1
+  },
+  {
+    "pos": 21,
+    "food": 1,
+    "service": 0,
+    "price": 0,
+    "logistics": 0,
+    "ambience": 0
+  },
+  {
+    "pos": 22,
+    "food": 1,
+    "service": 0,
+    "price": 0,
+    "logistics": 0,
+    "ambience": 0
+  },
+  {
+    "pos": 23,
+    "food": 1,
+    "service": 1,
+    "price": 1,
+    "logistics": 0,
+    "ambience": 0
+  },
+  {
+    "pos": 24,
+    "food": 1,
+    "service": 0,
+    "price": 0,
+    "logistics": 0,
+    "ambience": 0
+  },
+  {
+    "pos": 25,
+    "food": 1,
+    "service": 0,
+    "price": 0,
+    "logistics": 0,
+    "ambience": 1
+  },
+  {
+    "pos": 26,
+    "food": 1,
+    "service": 0,
+    "price": 1,
+    "logistics": 1,
+    "ambience": 0
+  },
+  {
+    "pos": 27,
+    "food": 0,
+    "service": 1,
+    "price": 1,
+    "logistics": 0,
+    "ambience": 0
+  },
+  {
+    "pos": 28,
+    "food": 1,
+    "service": 1,
+    "price": 0,
+    "logistics": 0,
+    "ambience": 0
+  },
+  {
+    "pos": 29,
+    "food": 1,
+    "service": 0,
+    "price": 0,
+    "logistics": 0,
+    "ambience": 0
+  },
+  {
+    "pos": 30,
+    "food": 1,
+    "service": 0,
+    "price": 0,
+    "logistics": 0,
+    "ambience": 0
+  },
+  {
+    "pos": 31,
+    "food": 1,
+    "service": 0,
+    "price": 0,
+    "logistics": 0,
+    "ambience": 0
+  },
+  {
+    "pos": 32,
+    "food": 1,
+    "service": 1,
+    "price": 1,
+    "logistics": 0,
+    "ambience": 0
+  },
+  {
+    "pos": 33,
+    "food": 1,
+    "service": 1,
+    "price": 0,
+    "logistics": 0,
+    "ambience": 0
+  },
+  {
+    "pos": 34,
+    "food": 1,
+    "service": 1,
+    "price": 1,
+    "logistics": 0,
+    "ambience": 0
+  },
+  {
+    "pos": 35,
+    "food": 0,
+    "service": 0,
+    "price": 0,
+    "logistics": 0,
+    "ambience": 0
+  },
+  {
+    "pos": 36,
+    "food": 1,
+    "service": 1,
+    "price": 0,
+    "logistics": 0,
+    "ambience": 0
+  },
+  {
+    "pos": 37,
+    "food": 1,
+    "service": 0,
+    "price": 1,
+    "logistics": 0,
+    "ambience": 1
+  },
+  {
+    "pos": 38,
+    "food": 1,
+    "service": 0,
+    "price": 0,
+    "logistics": 0,
+    "ambience": 0
+  },
+  {
+    "pos": 39,
+    "food": 1,
+    "service": 0,
+    "price": 0,
+    "logistics": 0,
+    "ambience": 0
+  },
+  {
+    "pos": 40,
+    "food": 1,
+    "service": 1,
+    "price": 0,
+    "logistics": 0,
+    "ambience": 0
+  },
+  {
+    "pos": 41,
+    "food": 1,
+    "service": 0,
+    "price": 0,
+    "logistics": 0,
+    "ambience": 1
+  },
+  {
+    "pos": 42,
+    "food": 0,
+    "service": 1,
+    "price": 1,
+    "logistics": 0,
+    "ambience": 0
+  },
+  {
+    "pos": 43,
+    "food": 0,
+    "service": 1,
+    "price": 0,
+    "logistics": 0,
+    "ambience": 0
+  },
+  {
+    "pos": 44,
+    "food": 1,
+    "service": 0,
+    "price": 0,
+    "logistics": 1,
+    "ambience": 0
+  },
+  {
+    "pos": 45,
+    "food": 1,
+    "service": 1,
+    "price": 0,
+    "logistics": 0,
+    "ambience": 1
+  },
+  {
+    "pos": 46,
+    "food": 0,
+    "service": 1,
+    "price": 1,
+    "logistics": 1,
+    "ambience": 0
+  },
+  {
+    "pos": 47,
+    "food": 0,
+    "service": 0,
+    "price": 1,
+    "logistics": 0,
+    "ambience": 1
+  },
+  {
+    "pos": 48,
+    "food": 0,
+    "service": 0,
+    "price": 0,
+    "logistics": 1,
+    "ambience": 1
+  },
+  {
+    "pos": 49,
+    "food": 1,
+    "service": 1,
+    "price": 0,
+    "logistics": 0,
+    "ambience": 0
+  },
+  {
+    "pos": 50,
+    "food": 1,
+    "service": 1,
+    "price": 0,
+    "logistics": 1,
+    "ambience": 0
+  },
+  {
+    "pos": 51,
+    "food": 1,
+    "service": 1,
+    "price": 0,
+    "logistics": 0,
+    "ambience": 0
+  },
+  {
+    "pos": 52,
+    "food": 1,
+    "service": 0,
+    "price": 0,
+    "logistics": 0,
+    "ambience": 1
+  },
+  {
+    "pos": 53,
+    "food": 1,
+    "service": 0,
+    "price": 0,
+    "logistics": 0,
+    "ambience": 0
+  },
+  {
+    "pos": 54,
+    "food": 1,
+    "service": 0,
+    "price": 1,
+    "logistics": 0,
+    "ambience": 1
+  },
+  {
+    "pos": 55,
+    "food": 1,
+    "service": 0,
+    "price": 0,
+    "logistics": 1,
+    "ambience": 1
+  },
+  {
+    "pos": 56,
+    "food": 0,
+    "service": 1,
+    "price": 0,
+    "logistics": 0,
+    "ambience": 1
+  },
+  {
+    "pos": 57,
+    "food": 0,
+    "service": 1,
+    "price": 1,
+    "logistics": 0,
+    "ambience": 0
+  },
+  {
+    "pos": 58,
+    "food": 1,
+    "service": 0,
+    "price": 0,
+    "logistics": 0,
+    "ambience": 0
+  },
+  {
+    "pos": 59,
+    "food": 1,
+    "service": 0,
+    "price": 0,
+    "logistics": 1,
+    "ambience": 0
+  },
+  {
+    "pos": 60,
+    "food": 1,
+    "service": 1,
+    "price": 0,
+    "logistics": 0,
+    "ambience": 1
+  },
+  {
+    "pos": 61,
+    "food": 1,
+    "service": 1,
+    "price": 1,
+    "logistics": 0,
+    "ambience": 1
+  },
+  {
+    "pos": 62,
+    "food": 1,
+    "service": 1,
+    "price": 0,
+    "logistics": 0,
+    "ambience": 0
+  },
+  {
+    "pos": 63,
+    "food": 1,
+    "service": 0,
+    "price": 0,
+    "logistics": 0,
+    "ambience": 0
+  },
+  {
+    "pos": 64,
+    "food": 1,
+    "service": 1,
+    "price": 0,
+    "logistics": 0,
+    "ambience": 1
+  },
+  {
+    "pos": 65,
+    "food": 0,
+    "service": 1,
+    "price": 1,
+    "logistics": 1,
+    "ambience": 0
+  },
+  {
+    "pos": 66,
+    "food": 1,
+    "service": 1,
+    "price": 0,
+    "logistics": 1,
+    "ambience": 1
+  },
+  {
+    "pos": 67,
+    "food": 1,
+    "service": 0,
+    "price": 0,
+    "logistics": 0,
+    "ambience": 0
+  },
+  {
+    "pos": 68,
+    "food": 1,
+    "service": 1,
+    "price": 0,
+    "logistics": 0,
+    "ambience": 1
+  },
+  {
+    "pos": 69,
+    "food": 1,
+    "service": 0,
+    "price": 0,
+    "logistics": 0,
+    "ambience": 1
+  },
+  {
+    "pos": 70,
+    "food": 0,
+    "service": 1,
+    "price": 1,
+    "logistics": 0,
+    "ambience": 0
+  },
+  {
+    "pos": 71,
+    "food": 0,
+    "service": 1,
+    "price": 0,
+    "logistics": 0,
+    "ambience": 0
+  },
+  {
+    "pos": 72,
+    "food": 1,
+    "service": 1,
+    "price": 0,
+    "logistics": 1,
+    "ambience": 0
+  },
+  {
+    "pos": 73,
+    "food": 1,
+    "service": 0,
+    "price": 0,
+    "logistics": 0,
+    "ambience": 0
+  },
+  {
+    "pos": 74,
+    "food": 0,
+    "service": 1,
+    "price": 1,
+    "logistics": 1,
+    "ambience": 0
+  },
+  {
+    "pos": 75,
+    "food": 1,
+    "service": 1,
+    "price": 0,
+    "logistics": 0,
+    "ambience": 0
+  },
+  {
+    "pos": 76,
+    "food": 1,
+    "service": 0,
+    "price": 0,
+    "logistics": 0,
+    "ambience": 0
+  },
+  {
+    "pos": 77,
+    "food": 1,
+    "service": 1,
+    "price": 0,
+    "logistics": 0,
+    "ambience": 0
+  },
+  {
+    "pos": 78,
+    "food": 1,
+    "service": 1,
+    "price": 1,
+    "logistics": 0,
+    "ambience": 1
+  },
+  {
+    "pos": 79,
+    "food": 1,
+    "service": 0,
+    "price": 0,
+    "logistics": 0,
+    "ambience": 0
+  },
+  {
+    "pos": 80,
+    "food": 1,
+    "service": 1,
+    "price": 0,
+    "logistics": 0,
+    "ambience": 1
+  },
+  {
+    "pos": 81,
+    "food": 1,
+    "service": 1,
+    "price": 0,
+    "logistics": 0,
+    "ambience": 0
+  },
+  {
+    "pos": 82,
+    "food": 0,
+    "service": 1,
+    "price": 1,
+    "logistics": 0,
+    "ambience": 1
+  },
+  {
+    "pos": 83,
+    "food": 0,
+    "service": 1,
+    "price": 1,
+    "logistics": 1,
+    "ambience": 0
+  },
+  {
+    "pos": 84,
+    "food": 0,
+    "service": 1,
+    "price": 0,
+    "logistics": 0,
+    "ambience": 0
+  },
+  {
+    "pos": 85,
+    "food": 0,
+    "service": 1,
+    "price": 0,
+    "logistics": 1,
+    "ambience": 0
+  },
+  {
+    "pos": 86,
+    "food": 1,
+    "service": 1,
+    "price": 1,
+    "logistics": 0,
+    "ambience": 0
+  },
+  {
+    "pos": 87,
+    "food": 0,
+    "service": 1,
+    "price": 1,
+    "logistics": 1,
+    "ambience": 1
+  },
+  {
+    "pos": 88,
+    "food": 1,
+    "service": 0,
+    "price": 0,
+    "logistics": 0,
+    "ambience": 0
+  },
+  {
+    "pos": 89,
+    "food": 0,
+    "service": 0,
+    "price": 1,
+    "logistics": 1,
+    "ambience": 1
+  },
+  {
+    "pos": 90,
+    "food": 1,
+    "service": 1,
+    "price": 1,
+    "logistics": 1,
+    "ambience": 0
+  },
+  {
+    "pos": 91,
+    "food": 1,
+    "service": 1,
+    "price": 1,
+    "logistics": 0,
+    "ambience": 1
+  },
+  {
+    "pos": 92,
+    "food": 1,
+    "service": 0,
+    "price": 0,
+    "logistics": 0,
+    "ambience": 1
+  },
+  {
+    "pos": 93,
+    "food": 1,
+    "service": 1,
+    "price": 0,
+    "logistics": 0,
+    "ambience": 0
+  },
+  {
+    "pos": 94,
+    "food": 1,
+    "service": 0,
+    "price": 0,
+    "logistics": 0,
+    "ambience": 1
+  },
+  {
+    "pos": 95,
+    "food": 1,
+    "service": 1,
+    "price": 1,
+    "logistics": 0,
+    "ambience": 1
+  },
+  {
+    "pos": 96,
+    "food": 1,
+    "service": 1,
+    "price": 0,
+    "logistics": 1,
+    "ambience": 0
+  },
+  {
+    "pos": 97,
+    "food": 1,
+    "service": 1,
+    "price": 0,
+    "logistics": 0,
+    "ambience": 1
+  },
+  {
+    "pos": 98,
+    "food": 0,
+    "service": 0,
+    "price": 0,
+    "logistics": 0,
+    "ambience": 1
+  },
+  {
+    "pos": 99,
+    "food": 1,
+    "service": 1,
+    "price": 0,
+    "logistics": 1,
+    "ambience": 0
+  }
+]

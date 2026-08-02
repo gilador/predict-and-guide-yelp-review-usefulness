@@ -13,6 +13,14 @@ yelp/
 yelp_dataset/
 *.json
 
+# ...but the DERIVED label artifacts are the point of docs/labelling, so track them.
+# `label_texts.json` stays ignored: it is 100 verbatim reviews, i.e. redistributing
+# dataset content. The label files carry `idx` instead, so anyone can regenerate the
+# texts from the raw dump using the sampling procedure in annotation-protocol.md.
+!docs/labelling/labels_grok.json
+!docs/labelling/labels_final.json
+!docs/labelling/aspect_labels_f291bcc27d4e.json
+
 # Coursework documents - contain student ID numbers, and the instructions are the
 # lecturer's material, not ours to republish.
 *.docx
