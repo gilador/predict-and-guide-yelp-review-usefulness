@@ -25,6 +25,7 @@ We built an **ablation matrix**: rows are cumulative feature sets, columns are t
 | `[HS]` snapshot metadata alone | the exposure/hindsight ceiling | 0.679 | 0.701 |
 | `[HS]` snapshot + surface ("cheap null") | hindsight + our features, still no learned text | 0.715 | 0.731 |
 | shipped: SBERT[text+meta]+HGB, tuned+isotonic | the product row (reported, never differenced) | — | **0.7385** |
+| **YelpBERT-200k** — ModernBERT fine-tuned on a 200k *user-disjoint* pool, then frozen | a task-tuned encoder with no access to our sample's votes | 0.7196 (+wt null) | 0.7433 (+meta) |
 
 The two ↳ rows are **siblings** — each adds one block to the same write-time null, so each is read against 0.681, never against the other. Both are positive in both columns; H1 was declared as the validation-selected variant, and validation picked LR (embeddings are dense linear-friendly features; HGB's splits favour the tabular columns — the same reason HGB gains +0.02 on metadata rows and ~0 on text rows).
 
@@ -40,8 +41,9 @@ Feeding the matrix: 13 engineered candidates screened by chi-square + BH against
 - **Learned text (H1 ✓):** +0.0112 [+0.0047, +0.0178], p=0.001 over the write-time null. Real — but text *alone* is not separable from counting characters (H2 ✗) or from metadata (H3 ✗), and over snapshot+surface it adds +0.0003: nothing.
 - **Exposure (the confound, quantified):** snapshot metadata − rating floor = **+0.132** [+0.117, +0.146]. The biggest block by far, and none of it exists at write time.
 - **Classifier:** LR→HGB is worth up to +0.022 on metadata rows and ~0 on text rows — which is exactly why deltas never cross columns.
-- **Representation choice:** TF-IDF ≈ word2vec ≈ SBERT (span 0.0096, a tie); fine-tuned ModernBERT ties frozen SBERT once metadata is fused.
+- **Representation choice among frozen/classic reps:** TF-IDF ≈ word2vec ≈ SBERT (span 0.0096, a tie); ModernBERT fine-tuned *on our own sample* ties frozen SBERT once metadata is fused.
+- **But a *disjoint* fine-tune breaks the tie (descriptive - H1-H4 were closed before this run).** ModernBERT fine-tuned on 200k reviews from users outside our sample, then frozen like SBERT, lifts the write-time row 0.6927 → **0.7196** [0.7078, 0.7312] (+0.0269, 2.2× the noise band) and reaches **0.7433** [0.7322, 0.7545] fused — the best number on the board. The deployable write-time ceiling is ~0.72, not ~0.69; the encoder mattered once its training data was legal.
 - **RQ2's counterfactual (H4 ✓, small):** splicing a *missing* applicable aspect beats splicing an already-covered one, +0.0012 [+0.0007, +0.0017] — carried by service and price. Honest caveat: a content-free pad of equal length outscored both content arms, so the scorer rewards length more than content.
 - **What earns votes:** long, specific, first-person narrative (useful-rate 28%→66% across length quartiles; "names specifics" 56% vs 41%). Generic praise pushes away. *Critical* language didn't reproduce and was dropped — by the code's own gate, not by judgment.
 
-**Bottom line:** the matrix attributes the 0.7385 like this — mostly exposure and length, a solid slice of engineered surface features, a thin but statistically real text increment, and a measurable (if small) lift from covering a missing aspect. That attribution, not the headline number, is the finding — and it's what makes the Guide's advice ("write more, be specific, cover a missing applicable aspect") evidence instead of intuition.
+**Bottom line:** the matrix attributes the score like this — mostly exposure and length, a solid slice of engineered surface features, a real text increment that a disjoint-pool fine-tune widens to ~+0.027 at write time, and a measurable (if small) lift from covering a missing aspect. That attribution, not the headline number, is the finding — and it's what makes the Guide's advice ("write more, be specific, cover a missing applicable aspect") evidence instead of intuition.
