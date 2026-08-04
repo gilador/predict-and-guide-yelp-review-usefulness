@@ -15,12 +15,11 @@ The full scoring chain the app must reproduce:
 
 Persist `final` with joblib from a session where it exists; do not refit.
 
-## Why NOT YelpBERT (0.7433, top of the leaderboard)
+## Why NOT YelpBERT (0.7483 tuned+isotonic — yes, it scores higher; still don't serve it)
 
-- **Every product number was measured through the SBERT scorer** — the 16,682 counterfactual splices, the lift each Guide tip quotes (+0.0089 for price, etc.), the 8.3 demo. Serve YelpBERT and every tip in the app quotes a number measured on a different engine.
-- **YelpBERT is uncalibrated and untuned** — its "probability" does not mean what the app's UI says it means. No isotonic layer was ever fitted for it.
-- **Its edge is inside the noise band** — +0.0048 over the shipped model, below the run's own ~0.012 readability threshold. Nothing is gained by serving it.
-- It exists in the notebook as a **finding** (Stage 6.4b: a legally-trained task encoder lifts the write-time ceiling to ~0.72) and as the named **v2 engine** — pending tuning, calibration, and re-measuring the counterfactual through it.
+- **Every product number was measured through the SBERT scorer** — the 16,682 counterfactual splices, the lift each Guide tip quotes (+0.0089 for price, etc.), the 8.3 demo. Serve YelpBERT and every tip in the app quotes a number measured on a different engine. This is the blocking reason.
+- Stage 6.4c finished it with the identical recipe: **0.7483 [0.7367, 0.7594], paired +0.0099 [+0.0050, +0.0146] over the shipped model** — a real win on ranking. But its calibration is slightly worse (ECE 0.0177 vs 0.0130), and none of the Guide's evidence describes it.
+- It is the **proven v2 engine**: serve it only after re-measuring the counterfactual and the tips through it (one GPU session). Until then the app's honest engine is SBERT.
 
 ## Do not load these artifacts into the app
 
