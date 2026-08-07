@@ -41,9 +41,12 @@ def create_app(scorer) -> FastAPI:
         prob = scorer.score(req.text, req.stars)
 
         applicable = set(applicable_aspects(req.category, bundle))
-        aspects = {a: ("not_applicable" if a not in applicable
-                       else ("covered" if cov[a] else "missing"))
-                   for a in ASPECT_ORDER}
+        if readable:
+            aspects = {a: ("not_applicable" if a not in applicable
+                           else ("covered" if cov[a] else "missing"))
+                       for a in ASPECT_ORDER}
+        else:
+            aspects = {a: "not_applicable" for a in ASPECT_ORDER}
 
         surf = surface_features(req.text, scorer.char_len_cap)
         row = {"text": req.text, "categories": req.category, "stars": float(req.stars),

@@ -2,6 +2,7 @@
 encoding, and the calibrated write-time score. Ports of notebook cells 37 (detect_aspects,
 one draft at a time), 70 (encode_meanpool) and 86 (SCORE_ARMS/ENCODE_DRAFTS)."""
 import json
+import threading
 from pathlib import Path
 
 import joblib
@@ -56,6 +57,9 @@ class Scorer:
 
     def __init__(self, artifacts_dir: Path = ARTIFACTS_DIR):
         ensure_nltk()
+        # FastAPI's threadpool can overlap requests; torch/MPS forward passes must not
+        # run concurrently.
+        self._lock = threading.Lock()
         artifacts_dir = Path(artifacts_dir)
         self.bundle = load_bundle(artifacts_dir)
         bdir = artifacts_dir / "demo_bundle"
@@ -86,13 +90,14 @@ class Scorer:
     def coverage(self, text: str) -> tuple[dict, bool]:
         """Port of detect_aspects (cell 37) for ONE draft. All-zero + readable=False
         means UNREAD, not 'covers nothing'."""
-        sents = sentences(text)
-        if not sents:
-            return {a: 0 for a in ASPECT_ORDER}, False
-        E = self.minilm.encode(sents, convert_to_numpy=True, normalize_embeddings=True)
-        cov = {a: int(bool((E @ self.centroids[a] >= self.thresholds[a]).any()))
-               for a in ASPECT_ORDER}
-        return cov, True
+        with self._lock:
+            sents = sentences(text)
+            if not sents:
+                return {a: 0 for a in ASPECT_ORDER}, False
+            E = self.minilm.encode(sents, convert_to_numpy=True, normalize_embeddings=True)
+            cov = {a: int(bool((E @ self.centroids[a] >= self.thresholds[a]).any()))
+                   for a in ASPECT_ORDER}
+            return cov, True
 
     @torch.no_grad()
     def _encode_draft(self, text: str) -> np.ndarray:
@@ -107,12 +112,13 @@ class Scorer:
     def score(self, text: str, stars: float) -> float:
         """Port of SCORE_ARMS (cell 86) for one NEW draft: text embedding + recomputed
         surface + write-time rating block, reordered to the training frame's columns."""
-        emb = self._encode_draft(text)
-        surf = surface_features(text, self.char_len_cap)
-        row = {f"yelpbert_{i}": float(emb[0, i]) for i in range(emb.shape[1])}
-        row["stars"] = float(stars)
-        row["rating_extreme"] = abs(float(stars) - 3.0)
-        for c in QUAL_COLS:
-            row[c] = float(surf[c])
-        X = pd.DataFrame([row])[self.columns]
-        return float(self.final.predict_proba(X)[:, 1][0])
+        with self._lock:
+            emb = self._encode_draft(text)
+            surf = surface_features(text, self.char_len_cap)
+            row = {f"yelpbert_{i}": float(emb[0, i]) for i in range(emb.shape[1])}
+            row["stars"] = float(stars)
+            row["rating_extreme"] = abs(float(stars) - 3.0)
+            for c in QUAL_COLS:
+                row[c] = float(surf[c])
+            X = pd.DataFrame([row])[self.columns]
+            return float(self.final.predict_proba(X)[:, 1][0])

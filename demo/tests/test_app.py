@@ -60,6 +60,7 @@ def test_unreadable_draft():
     body = r.json()
     assert body["readable"] is False
     assert [t["kind"] for t in body["tips"]] == ["unreadable"]
+    assert all(v == "not_applicable" for v in body["aspects"].values())
 
 
 def test_unknown_category_is_400_with_valid_list():
