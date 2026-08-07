@@ -115,6 +115,13 @@ def test_signals_readable_sentences_zero_for_fragment():
     assert r.json()["readable"] is False
 
 
+def test_suggestable_lists_only_positive_lift():
+    r = client.post("/score", json={
+        "text": "The tacos were amazing and the staff was lovely to us all night.",
+        "stars": 4, "category": "Restaurants"})
+    assert r.json()["suggestable"] == ["price", "logistics", "ambience"]
+
+
 def test_score_accepts_full_categories_string():
     r = client.post("/score", json={
         "text": "The pipes were fixed fast and the plumber explained everything clearly.",

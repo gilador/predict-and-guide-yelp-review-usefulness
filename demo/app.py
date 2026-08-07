@@ -207,8 +207,9 @@ def create_app(scorer) -> FastAPI:
             "stars": req.stars,
             "rating_extreme": abs(req.stars - 3),
         }
+        suggestable = [a for a in ASPECT_ORDER if bundle["lift"].get(a, 0) > 0]
         return {"score": prob, "readable": readable, "aspects": aspects, "tips": tip_objs,
-                "signals": signals}
+                "signals": signals, "suggestable": suggestable}
 
     return api
 

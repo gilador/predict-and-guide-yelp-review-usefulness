@@ -127,14 +127,15 @@ function renderSignals(signals) {
   }
 }
 
-function renderChips(aspects) {
+function renderChips(aspects, suggestable) {
   $("chips").innerHTML = "";
   for (const a of ASPECTS) {
     const c = document.createElement("span");
     const st = aspects ? aspects[a] : "neutral";
     c.className = "chip " + (st === "covered" ? "covered"
                            : st === "missing" ? "missing" : "");
-    c.textContent = a + (st === "covered" ? " ✓" : st === "missing" ? " add?" : "");
+    const missingText = (suggestable || []).includes(a) ? " add?" : " not mentioned";
+    c.textContent = a + (st === "covered" ? " ✓" : st === "missing" ? missingText : "");
     $("chips").appendChild(c);
   }
 }
@@ -201,7 +202,7 @@ async function refresh() {
     const b = await r.json();
     $("scoreNum").textContent = (100 * b.score).toFixed(1) + "%";
     $("dial").classList.toggle("dim", !b.readable);
-    renderChips(b.readable ? b.aspects : null);
+    renderChips(b.readable ? b.aspects : null, b.suggestable);
     renderTips(b.tips);
     renderSignals(b.signals);
   } catch (e) {
