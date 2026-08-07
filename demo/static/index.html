@@ -115,6 +115,7 @@
 <script>
 const ASPECTS = ["food", "service", "price", "logistics", "ambience"];
 const SHOWN_ASPECTS = ["price", "logistics", "ambience"];
+const ASPECT_ICONS = { price: "💲", logistics: "🅿️", ambience: "✨", food: "🍽️", service: "🤝" };
 const SIGNAL_LABELS = [
   ["words", "Words"], ["readable_sentences", "Readable sentences"], ["prices", "Prices ($)"],
   ["numbers", "Numbers"], ["tone", "Tone"], ["stars", "Stars"],
@@ -153,7 +154,7 @@ function renderChips(aspects, suggestable) {
     const c = document.createElement("span");
     c.className = "chip " + (st === "covered" ? "covered"
                            : st === "missing" ? "missing" : "");
-    c.textContent = a + (st === "covered" ? " ✓" : st === "missing" ? " ✗" : "");
+    c.textContent = ASPECT_ICONS[a] + " " + a + (st === "covered" ? " ✓" : st === "missing" ? " ✗" : "");
     $("chips").appendChild(c);
   }
 }
@@ -173,7 +174,7 @@ function renderTips(tips) {
     d.appendChild(kind);
 
     const strong = document.createElement("strong");
-    strong.textContent = t.title;
+    strong.textContent = (t.kind === "aspect" ? ASPECT_ICONS[t.aspect] + " " : "") + t.title;
     d.appendChild(strong);
 
     const msg = document.createElement("div");
