@@ -1366,7 +1366,10 @@ missing and what the Guide suggests.
 2. Copy into this repo on the laptop:
    - `Drive:text_mining_final/demo_bundle/`            -> `demo/artifacts/demo_bundle/`
    - `Drive:text_mining_final/ftd_modernbert_200k_seed42/` -> `demo/artifacts/ftd_modernbert_200k_seed42/`
-3. `python -m venv .venv && source .venv/bin/activate`
+3. `python3 -m venv ~/.venvs/guide-demo-yelp && source ~/.venvs/guide-demo-yelp/bin/activate`
+   (outside the repo on purpose: nltk >= 3.10.1 ships a CWD-import guard that
+   blocks its own dependency imports when the venv sits inside the working
+   directory)
 4. `pip install -r demo/requirements.txt`
 5. Match scikit-learn to the bundle (joblib pickles are version-sensitive):
    `pip install scikit-learn==$(python -c "import json; print(json.load(open('demo/artifacts/demo_bundle/manifest.json'))['sklearn'])")`

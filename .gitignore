@@ -36,3 +36,4 @@ yelp_usefulness_project-*.ipynb
 # Google Drive pointer files and local notebook backups
 *.gdoc
 yelp_usefulness_project.ipynb.bak*
+.venv/
