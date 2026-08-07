@@ -25,7 +25,7 @@ ROBUST_ASPECTS = {"price"}
 FRIENDLY_ASPECT = {
     "price": {
         "title": "Say what it cost",
-        "message": "Readers want the damage: a dish price, the bill, or a range.",
+        "message": "Readers want the damage: what you paid, the bill, or a range.",
         "example": "We paid about $12 each with drinks.",
     },
     "logistics": {
