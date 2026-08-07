@@ -132,8 +132,9 @@ function renderSignals(signals) {
 function renderChips(aspects, suggestable) {
   $("chips").innerHTML = "";
   for (const a of ASPECTS) {
-    const c = document.createElement("span");
     const st = aspects ? aspects[a] : "neutral";
+    if (st === "missing" && !(suggestable || []).includes(a)) continue;
+    const c = document.createElement("span");
     c.className = "chip " + (st === "covered" ? "covered"
                            : st === "missing" ? "missing" : "");
     c.textContent = a + (st === "covered" ? " ✓" : st === "missing" ? " ✗" : "");
