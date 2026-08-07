@@ -1,0 +1,74 @@
+from fastapi.testclient import TestClient
+
+from app import create_app
+from test_tips import BUNDLE   # the fixture bundle from Task 3's tests
+
+
+class FakeScorer:
+    bundle = {**BUNDLE, "lift": {"price": 0.0169, "logistics": 0.0016, "ambience": 0.0012},
+              "gates": {**BUNDLE["gates"]}, "applicability": BUNDLE["applicability"]}
+    char_len_cap = 5000.0
+
+    def coverage(self, text):
+        if len(text.split()) < 3:
+            return {a: 0 for a in ["food", "service", "price", "logistics", "ambience"]}, False
+        return {"food": 1, "service": 1, "price": 0, "logistics": 0, "ambience": 0}, True
+
+    def score(self, text, stars):
+        return 0.42
+
+
+client = TestClient(create_app(FakeScorer()))
+
+
+def test_categories_sorted_by_reviews():
+    r = client.get("/categories")
+    assert r.status_code == 200
+    body = r.json()
+    assert body["categories"][0] == "Restaurants"      # 20000 reviews > 300
+    assert body["default"] == "Restaurants"
+
+
+def test_score_shape_and_statuses():
+    r = client.post("/score", json={
+        "text": "The tacos were amazing and the staff was lovely to us all night.",
+        "stars": 4, "category": "Restaurants"})
+    assert r.status_code == 200
+    body = r.json()
+    assert body["score"] == 0.42
+    assert body["readable"] is True
+    assert body["aspects"]["food"] == "covered"
+    assert body["aspects"]["price"] == "missing"
+    kinds = [t["kind"] for t in body["tips"]]
+    assert "aspect" in kinds
+    price_tip = next(t for t in body["tips"] if t["aspect"] == "price")
+    assert price_tip["text"].startswith("Cover price:")
+
+
+def test_not_applicable_status():
+    r = client.post("/score", json={
+        "text": "The plumber arrived on time and fixed the leak within the hour.",
+        "stars": 5, "category": "Plumbing"})
+    body = r.json()
+    assert body["aspects"]["food"] == "not_applicable"
+    assert body["aspects"]["ambience"] == "not_applicable"
+
+
+def test_unreadable_draft():
+    r = client.post("/score", json={"text": "Great food!", "stars": 5,
+                                    "category": "Restaurants"})
+    body = r.json()
+    assert body["readable"] is False
+    assert [t["kind"] for t in body["tips"]] == ["unreadable"]
+
+
+def test_unknown_category_is_400_with_valid_list():
+    r = client.post("/score", json={"text": "Fine.", "stars": 3,
+                                    "category": "Basket Weaving"})
+    assert r.status_code == 400
+    assert "Restaurants" in r.json()["detail"]
+
+
+def test_validation_bad_stars():
+    r = client.post("/score", json={"text": "ok", "stars": 9, "category": "Restaurants"})
+    assert r.status_code == 422
