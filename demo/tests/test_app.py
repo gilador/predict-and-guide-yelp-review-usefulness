@@ -100,3 +100,12 @@ def test_score_returns_signals():
     assert s["words"] == 10 and s["prices"] == 1 and s["numbers"] == 3
     assert s["stars"] == 5 and s["rating_extreme"] == 2
     assert -1.0 <= s["tone"] <= 1.0
+
+
+def test_examples_endpoint():
+    r = client.get("/examples")
+    assert r.status_code == 200
+    ex = r.json()["examples"]
+    assert len(ex) >= 3
+    for e in ex:
+        assert e["text"] and 1 <= e["stars"] <= 5 and e["category"] and e["label"]

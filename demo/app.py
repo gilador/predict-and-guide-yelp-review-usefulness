@@ -1,5 +1,6 @@
 """FastAPI wiring for the Guide demo. All logic lives in guide.py / scoring.py;
 this file only shapes requests and responses."""
+import json
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
@@ -9,6 +10,7 @@ from pydantic import BaseModel, Field
 from guide import ASPECT_ORDER, applicable_aspects, guide_tips, surface_features, tip_kind
 
 STATIC_DIR = Path(__file__).resolve().parent / "static"
+EXAMPLES_PATH = Path(__file__).resolve().parent / "examples.json"
 
 # Presentation layer: the science stays byte-exact in guide.py (parity-locked);
 # these map each raw tip to what the demo panel says. Only price quotes a number -
@@ -97,6 +99,7 @@ def create_app(scorer) -> FastAPI:
     rates = bundle["applicability"]["rates"]
     gates = bundle["gates"]
     lift = bundle["lift"]
+    examples = json.loads(EXAMPLES_PATH.read_text()) if EXAMPLES_PATH.exists() else []
 
     def _friendly(kind, aspect, text):
         if kind == "aspect":
@@ -138,6 +141,10 @@ def create_app(scorer) -> FastAPI:
     @api.get("/")
     def index():
         return FileResponse(STATIC_DIR / "index.html")
+
+    @api.get("/examples")
+    def get_examples():
+        return {"examples": examples}
 
     @api.get("/categories")
     def categories():
