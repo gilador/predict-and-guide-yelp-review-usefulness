@@ -37,6 +37,8 @@
   .tip .kind { font-size: 11px; text-transform: uppercase; letter-spacing: .06em;
                color: var(--dim); display: block; margin-bottom: 4px; }
   .tip.aspect { border-left-color: var(--amber); }
+  .tip .example { font-style: italic; color: var(--text); margin-top: 4px; }
+  .tip .evidence { font-size: 12px; color: var(--dim); margin-top: 4px; }
   .spin { visibility: hidden; color: var(--dim); font-size: 12px; }
   .spin.on { visibility: visible; }
 </style>
@@ -55,7 +57,7 @@
   <div class="card">
     <div class="dial dim" id="dial">
       <div class="num" id="scoreNum">—</div>
-      <div class="lbl">P(useful) — our calibrated write-time scorer</div>
+      <div class="lbl">Helpfulness score — our model's estimate that readers mark this review helpful</div>
     </div>
     <div class="chips" id="chips"></div>
     <div id="tips"></div>
@@ -89,12 +91,42 @@ function renderChips(aspects) {
   }
 }
 
+const KIND_LABEL = {aspect: "missing aspect", correlational: "writing tip",
+                    clean: "all good", unreadable: "too short"};
+
 function renderTips(tips) {
   $("tips").innerHTML = "";
   for (const t of tips || []) {
     const d = document.createElement("div");
     d.className = "tip " + t.kind;
-    d.innerHTML = `<span class="kind">${t.kind}</span>` + t.text;
+
+    const kind = document.createElement("span");
+    kind.className = "kind";
+    kind.textContent = KIND_LABEL[t.kind] || t.kind;
+    d.appendChild(kind);
+
+    const strong = document.createElement("strong");
+    strong.textContent = t.title;
+    d.appendChild(strong);
+
+    const msg = document.createElement("div");
+    msg.textContent = t.message;
+    d.appendChild(msg);
+
+    if (t.example) {
+      const ex = document.createElement("div");
+      ex.className = "example";
+      ex.textContent = `"${t.example}"`;
+      d.appendChild(ex);
+    }
+
+    if (t.evidence) {
+      const ev = document.createElement("div");
+      ev.className = "evidence";
+      ev.textContent = t.evidence;
+      d.appendChild(ev);
+    }
+
     $("tips").appendChild(d);
   }
 }

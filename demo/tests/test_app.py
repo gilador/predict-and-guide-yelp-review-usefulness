@@ -61,6 +61,23 @@ def test_unreadable_draft():
     assert body["readable"] is False
     assert [t["kind"] for t in body["tips"]] == ["unreadable"]
     assert all(v == "not_applicable" for v in body["aspects"].values())
+    assert body["tips"][0]["title"] == "Write a sentence or two"
+
+
+def test_tips_carry_friendly_fields():
+    r = client.post("/score", json={
+        "text": "The tacos were amazing and the staff was lovely to us all night.",
+        "stars": 4, "category": "Restaurants"})
+    tips = r.json()["tips"]
+    price = next(t for t in tips if t["aspect"] == "price")
+    assert price["title"] == "Say what it cost"
+    assert price["example"].startswith("We paid")
+    assert "+0.017" in price["evidence"]          # robust aspect quotes its number
+    soft = next(t for t in tips if t["aspect"] in ("logistics", "ambience"))
+    assert "no number is quoted" in soft["evidence"]
+    assert not any(ch.isdigit() for ch in soft["evidence"].split("score")[0])
+    for t in tips:
+        assert t["title"] and t["message"]
 
 
 def test_unknown_category_is_400_with_valid_list():

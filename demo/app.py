@@ -10,6 +10,80 @@ from guide import ASPECT_ORDER, applicable_aspects, guide_tips, surface_features
 
 STATIC_DIR = Path(__file__).resolve().parent / "static"
 
+# Presentation layer: the science stays byte-exact in guide.py (parity-locked);
+# these map each raw tip to what the demo panel says. Only price quotes a number -
+# it is the one aspect whose lift survived the engine-swap robustness check
+# (deck slide 18: "price is the one robust tip").
+ROBUST_ASPECTS = {"price"}
+
+FRIENDLY_ASPECT = {
+    "price": {
+        "title": "Say what it cost",
+        "message": "Readers want the damage: a dish price, the bill, or a range.",
+        "example": "We paid about $12 each with drinks.",
+    },
+    "logistics": {
+        "title": "Mention parking, waits, or booking",
+        "message": "How you got in: parking, the line, reservations, opening hours.",
+        "example": "Parking was easy and we waited about ten minutes for a table.",
+    },
+    "ambience": {
+        "title": "Describe the vibe",
+        "message": "Noise, seating, lighting - one sentence puts the reader in the room.",
+        "example": "Quiet inside, with comfortable booths and warm lighting.",
+    },
+    "food": {
+        "title": "Say what you ordered",
+        "message": "Name the dish and how it tasted.",
+        "example": "The carnitas tacos were fresh and generous.",
+    },
+    "service": {
+        "title": "Describe the service",
+        "message": "Attentive, slow, friendly - say what the staff actually did.",
+        "example": "Our server checked on us twice and split the bill without fuss.",
+    },
+}
+
+FRIENDLY_CORRELATIONAL = [
+    ("Add detail:", {
+        "title": "Add a little more detail",
+        "message": "Short reviews rarely get marked helpful - two or three concrete "
+                   "sentences go a long way.",
+        "example": None,
+    }),
+    ("Be concrete:", {
+        "title": "Use real numbers",
+        "message": "Prices, wait times, quantities, dish names - specifics are what "
+                   "readers vote for.",
+        "example": "Two tacos and a lemonade came to $14.",
+    }),
+    ("Go beyond generic praise:", {
+        "title": "Say what stood out",
+        "message": "\"Amazing!\" tells readers nothing - name the one thing you would "
+                   "order again.",
+        "example": None,
+    }),
+    ("Note a specific downside:", {
+        "title": "Note one downside",
+        "message": "One honest caveat makes the praise believable.",
+        "example": None,
+    }),
+]
+
+FRIENDLY_FIXED = {
+    "unreadable": {
+        "title": "Write a sentence or two",
+        "message": "Give me at least one full sentence and I can tell you what is missing.",
+        "example": None,
+    },
+    "clean": {
+        "title": "Nothing to add",
+        "message": "This draft already covers everything that applies to this kind of "
+                   "business.",
+        "example": None,
+    },
+}
+
 
 class ScoreRequest(BaseModel):
     text: str = Field(max_length=20_000)
@@ -21,6 +95,45 @@ def create_app(scorer) -> FastAPI:
     api = FastAPI(title="Guide demo")
     bundle = scorer.bundle
     rates = bundle["applicability"]["rates"]
+    gates = bundle["gates"]
+    lift = bundle["lift"]
+
+    def _friendly(kind, aspect, text):
+        if kind == "aspect":
+            f = dict(FRIENDLY_ASPECT[aspect])
+            if aspect in ROBUST_ASPECTS:
+                f["evidence"] = (f"Proven: adding one {aspect} sentence raised our "
+                                 f"helpfulness score by {lift[aspect]:+.3f} on average - "
+                                 f"our one robust, measured tip.")
+            else:
+                f["evidence"] = ("Readers of similar places often mention this. Our test "
+                                 "could not prove it moves the score, so no number is "
+                                 "quoted.")
+            return f
+        if kind in FRIENDLY_FIXED:
+            return {**FRIENDLY_FIXED[kind], "evidence": None}
+        for prefix, f in FRIENDLY_CORRELATIONAL:
+            if text.startswith(prefix):
+                f = dict(f)
+                if prefix == "Add detail:":
+                    f["evidence"] = (f"In our data, the shortest quarter of reviews is "
+                                     f"voted helpful {gates['WC_LO_RATE']:.0%} of the "
+                                     f"time; the longest, {gates['WC_HI_RATE']:.0%}.")
+                elif prefix == "Be concrete:":
+                    f["evidence"] = (f"Reviews with no numbers: {gates['SPEC_C']['rate_a']:.0%} "
+                                     f"helpful vs {gates['SPEC_C']['rate_b']:.0%} with "
+                                     f"specifics.")
+                elif prefix == "Go beyond generic praise:":
+                    f["evidence"] = (f"Glowing-but-vague reviews: "
+                                     f"{gates['GENERIC_C']['rate_a']:.0%} helpful vs "
+                                     f"{gates['GENERIC_C']['rate_b']:.0%} for the rest.")
+                else:
+                    f["evidence"] = (f"Among {gates['GLOWING_STARS']}-star reviews, the "
+                                     f"uniformly positive ones do worse in our data "
+                                     f"({gates['GLOW_C']['rate_a']:.0%} vs "
+                                     f"{gates['GLOW_C']['rate_b']:.0%}).")
+                return f
+        return {"title": "Tip", "message": text, "example": None, "evidence": None}
 
     @api.get("/")
     def index():
@@ -54,10 +167,13 @@ def create_app(scorer) -> FastAPI:
                **{k: surf[k] for k in
                   ["word_count", "dollar_count", "digit_count", "sentiment"]}}
         tips = guide_tips(row, bundle["lift"], bundle)
-        tip_objs = [{"kind": tip_kind(t, bundle),
-                     "aspect": (t.split(":")[0].removeprefix("Cover ").strip()
-                                if t.startswith("Cover ") else None),
-                     "text": t} for t in tips]
+        tip_objs = []
+        for t in tips:
+            kind = tip_kind(t, bundle)
+            aspect = (t.split(":")[0].removeprefix("Cover ").strip()
+                      if t.startswith("Cover ") else None)
+            tip_objs.append({"kind": kind, "aspect": aspect, "text": t,
+                              **_friendly(kind, aspect, t)})
         return {"score": prob, "readable": readable, "aspects": aspects, "tips": tip_objs}
 
     return api
