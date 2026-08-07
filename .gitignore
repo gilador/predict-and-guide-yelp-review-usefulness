@@ -38,3 +38,5 @@ yelp_usefulness_project-*.ipynb
 yelp_usefulness_project.ipynb.bak*
 .venv/
 demo/artifacts/
+__pycache__/
+*.pyc
