@@ -103,6 +103,16 @@ def test_score_returns_signals():
     assert s["words"] == 10 and s["prices"] == 1 and s["numbers"] == 3
     assert s["stars"] == 5 and s["rating_extreme"] == 2
     assert -1.0 <= s["tone"] <= 1.0
+    assert s["readable_sentences"] == 2
+    assert "sentences" not in s
+
+
+def test_signals_readable_sentences_zero_for_fragment():
+    r = client.post("/score", json={"text": "high prices", "stars": 3,
+                                    "category": "Restaurants"})
+    s = r.json()["signals"]
+    assert s["readable_sentences"] == 0
+    assert r.json()["readable"] is False
 
 
 def test_score_accepts_full_categories_string():

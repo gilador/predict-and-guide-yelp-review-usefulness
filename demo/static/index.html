@@ -40,6 +40,7 @@
   .signals { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
   .pill { padding: 4px 10px; border-radius: 999px; font-size: 12px;
           background: var(--na-bg); color: var(--text); border: 1px solid var(--border); }
+  .pill.warn { background: #fdecec; color: #d32323; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
   .chip { padding: 4px 12px; border-radius: 999px; font-size: 13px;
           background: var(--na-bg); color: var(--na-text); border: 1px solid transparent; }
@@ -98,7 +99,7 @@
 <script>
 const ASPECTS = ["food", "service", "price", "logistics", "ambience"];
 const SIGNAL_LABELS = [
-  ["words", "Words"], ["sentences", "Sentences"], ["prices", "Prices ($)"],
+  ["words", "Words"], ["readable_sentences", "Readable sentences"], ["prices", "Prices ($)"],
   ["numbers", "Numbers"], ["tone", "Tone"], ["stars", "Stars"],
 ];
 let stars = 4, controller = null, timer = null, businessMode = false;
@@ -120,7 +121,7 @@ function renderSignals(signals) {
   if (!signals) return;
   for (const [key, label] of SIGNAL_LABELS) {
     const p = document.createElement("span");
-    p.className = "pill";
+    p.className = "pill" + (key === "readable_sentences" && signals[key] === 0 ? " warn" : "");
     p.textContent = `${label}: ${signals[key]}`;
     $("signals").appendChild(p);
   }

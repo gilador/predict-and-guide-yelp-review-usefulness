@@ -7,7 +7,8 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field, model_validator
 
-from guide import ASPECT_ORDER, applicable_aspects, guide_tips, surface_features, tip_kind
+from guide import (ASPECT_ORDER, applicable_aspects, guide_tips, sentences,
+                    surface_features, tip_kind)
 
 STATIC_DIR = Path(__file__).resolve().parent / "static"
 EXAMPLES_PATH = Path(__file__).resolve().parent / "examples.json"
@@ -199,7 +200,7 @@ def create_app(scorer) -> FastAPI:
                               **_friendly(kind, aspect, t)})
         signals = {
             "words": int(surf["word_count"]),
-            "sentences": int(surf["sent_count"]),
+            "readable_sentences": len(sentences(req.text)),
             "prices": int(surf["dollar_count"]),
             "numbers": int(surf["digit_count"]),
             "tone": round(float(surf["sentiment"]), 2),
