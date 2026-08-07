@@ -40,3 +40,4 @@ yelp_usefulness_project.ipynb.bak*
 demo/artifacts/
 __pycache__/
 *.pyc
+demo/static/logo.png

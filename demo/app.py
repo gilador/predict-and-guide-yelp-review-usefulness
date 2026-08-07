@@ -6,6 +6,7 @@ from pathlib import Path
 import nltk
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, model_validator
 
 from guide import (ASPECT_ORDER, applicable_aspects, guide_tips, sentences,
@@ -58,9 +59,9 @@ FRIENDLY_CORRELATIONAL = [
     }),
     ("Be concrete:", {
         "title": "Use real numbers",
-        "message": "Prices, wait times, quantities, dish names - specifics are what "
+        "message": "Prices, wait times, quantities - concrete numbers are what "
                    "readers vote for.",
-        "example": "Two tacos and a lemonade came to $14.",
+        "example": "We paid $14 total and waited about ten minutes.",
     }),
     ("Go beyond generic praise:", {
         "title": "Say what stood out",
@@ -105,6 +106,7 @@ class ScoreRequest(BaseModel):
 
 def create_app(scorer) -> FastAPI:
     api = FastAPI(title="Guide demo")
+    api.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
     bundle = scorer.bundle
     rates = bundle["applicability"]["rates"]
     gates = bundle["gates"]
