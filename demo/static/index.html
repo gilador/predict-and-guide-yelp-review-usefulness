@@ -45,7 +45,7 @@
   .chip { padding: 4px 12px; border-radius: 999px; font-size: 13px;
           background: var(--na-bg); color: var(--na-text); border: 1px solid transparent; }
   .chip.covered { background: var(--cov-bg); color: var(--cov-text); }
-  .chip.missing { background: var(--miss-bg); color: var(--miss-text); }
+  .chip.missing { background: #fdecec; color: #d32323; }
   .tip { border-left: 3px solid var(--teal); background: #fff; border: 1px solid var(--border);
          border-left-width: 3px; padding: 10px 12px; border-radius: 6px; margin-top: 10px;
          font-size: 14px; }
@@ -136,8 +136,7 @@ function renderChips(aspects, suggestable) {
     const st = aspects ? aspects[a] : "neutral";
     c.className = "chip " + (st === "covered" ? "covered"
                            : st === "missing" ? "missing" : "");
-    const missingText = (suggestable || []).includes(a) ? " add?" : " not mentioned";
-    c.textContent = a + (st === "covered" ? " ✓" : st === "missing" ? missingText : "");
+    c.textContent = a + (st === "covered" ? " ✓" : st === "missing" ? " ✗" : "");
     $("chips").appendChild(c);
   }
 }
