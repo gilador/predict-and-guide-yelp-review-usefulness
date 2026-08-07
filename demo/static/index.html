@@ -106,7 +106,7 @@
     <div id="droppedHint" style="display:none; font-size:12px; color:#cc7a00; margin-top:6px;"></div>
     <div id="coverageBlock">
       <div class="signals-heading">What the draft covers</div>
-      <div style="font-size: 12px; color: #6e7072; margin: 2px 0 8px;">as seen by our aspect detector — this drives the suggestions, not the score</div>
+      <div style="font-size: 12px; color: #6e7072; margin: 2px 0 8px;">the aspects our Guide can act on — this drives the suggestions, not the score</div>
       <div class="chips" id="chips"></div>
     </div>
     <div id="tips"></div>
@@ -114,6 +114,7 @@
 </div>
 <script>
 const ASPECTS = ["food", "service", "price", "logistics", "ambience"];
+const SHOWN_ASPECTS = ["price", "logistics", "ambience"];
 const SIGNAL_LABELS = [
   ["words", "Words"], ["readable_sentences", "Readable sentences"], ["prices", "Prices ($)"],
   ["numbers", "Numbers"], ["tone", "Tone"], ["stars", "Stars"],
@@ -146,7 +147,7 @@ function renderSignals(signals) {
 
 function renderChips(aspects, suggestable) {
   $("chips").innerHTML = "";
-  for (const a of ASPECTS) {
+  for (const a of SHOWN_ASPECTS) {
     const st = aspects ? aspects[a] : "neutral";
     if (st === "missing" && !(suggestable || []).includes(a)) continue;
     const c = document.createElement("span");

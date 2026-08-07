@@ -173,3 +173,9 @@ def test_signals_dropped_sentences():
     r2 = client.post("/score", json={"text": "The staff were very friendly to us.",
                                      "stars": 4, "category": "Restaurants"})
     assert r2.json()["signals"]["dropped_sentences"] == 0
+
+
+def test_page_shows_only_actionable_aspects():
+    html = client.get("/").text
+    assert "SHOWN_ASPECTS" in html
+    assert '"price", "logistics", "ambience"' in html
