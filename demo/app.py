@@ -114,9 +114,9 @@ def create_app(scorer) -> FastAPI:
         if kind == "aspect":
             f = dict(FRIENDLY_ASPECT[aspect])
             if aspect in ROBUST_ASPECTS:
-                f["evidence"] = (f"Proven: adding one {aspect} sentence raised our "
-                                 f"helpfulness score by {lift[aspect]:+.3f} on average - "
-                                 f"our one robust, measured tip.")
+                f["evidence"] = (f"Measured: adding one {aspect} sentence raised our "
+                                 f"helpfulness score by {lift[aspect]:+.4f} on average - "
+                                 f"our one robust tip, but not a promise of votes.")
             else:
                 f["evidence"] = ("Readers of similar places often mention this. Our test "
                                  "could not prove it moves the score, so no number is "

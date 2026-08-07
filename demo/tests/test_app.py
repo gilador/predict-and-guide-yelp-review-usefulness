@@ -74,7 +74,8 @@ def test_tips_carry_friendly_fields():
     price = next(t for t in tips if t["aspect"] == "price")
     assert price["title"] == "Say what it cost"
     assert price["example"].startswith("We paid")
-    assert "+0.017" in price["evidence"]          # robust aspect quotes its number
+    assert "+0.0169" in price["evidence"]          # robust aspect quotes its number
+    assert "not a promise of votes" in price["evidence"]
     soft = next(t for t in tips if t["aspect"] in ("logistics", "ambience"))
     assert "no number is quoted" in soft["evidence"]
     assert not any(ch.isdigit() for ch in soft["evidence"].split("score")[0])
@@ -128,7 +129,6 @@ def test_score_requires_category_or_categories():
 
 
 def test_businesses_endpoint():
-    import app as app_module
     if not app_module.BUSINESSES_PATH.exists():
         pytest.skip("businesses.json not generated - run demo/make_businesses.py")
     r = client.get("/businesses")

@@ -249,6 +249,7 @@ $("category").addEventListener("change", () => schedule(0));
   const br = await fetch("/businesses"); const bb = await br.json();
   if (bb.businesses && bb.businesses.length) {
     businessMode = true;
+    $("businessLabel").textContent = "Reviewing:";
     for (const biz of bb.businesses) {
       const o = document.createElement("option");
       o.value = o.textContent = biz.name;
@@ -258,6 +259,7 @@ $("category").addEventListener("change", () => schedule(0));
     $("category").value = bb.businesses[0].name;
   } else {
     businessMode = false;
+    $("businessLabel").textContent = "Category:";
     const r = await fetch("/categories"); const b = await r.json();
     for (const t of b.categories) {
       const o = document.createElement("option");
