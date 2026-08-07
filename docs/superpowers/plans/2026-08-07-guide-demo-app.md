@@ -1204,12 +1204,13 @@ function renderTips(tips) {
 }
 
 async function refresh() {
+  if (controller) controller.abort();
+  controller = null;
   const text = $("draft").value;
   if (!text.trim()) {
     $("dial").classList.add("dim"); $("scoreNum").textContent = "—";
     renderChips(null); renderTips([]); return;
   }
-  if (controller) controller.abort();
   controller = new AbortController();
   $("spin").classList.add("on");
   try {
