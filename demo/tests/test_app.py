@@ -1,5 +1,7 @@
+import pytest
 from fastapi.testclient import TestClient
 
+import app as app_module
 from app import create_app
 from test_tips import BUNDLE   # the fixture bundle from Task 3's tests
 
@@ -103,6 +105,8 @@ def test_score_returns_signals():
 
 
 def test_examples_endpoint():
+    if not app_module.EXAMPLES_PATH.exists():
+        pytest.skip("examples.json not generated on this machine - run demo/make_examples.py")
     r = client.get("/examples")
     assert r.status_code == 200
     ex = r.json()["examples"]

@@ -21,6 +21,8 @@ missing and what the Guide suggests.
    `pip install scikit-learn==$(python -c "import json; print(json.load(open('demo/artifacts/demo_bundle/manifest.json'))['sklearn'])")`
 6. Verify: `python -m pytest demo/tests -v` — the parity tests must PASS,
    not skip.
+7. Optional: `python demo/make_examples.py` builds demo/examples.json
+   (one-click real-review examples; gitignored on purpose - dataset license).
 
 ## Run
 
