@@ -224,7 +224,8 @@ def test_sentences_drops_short_fragments():
 
 
 def test_sentences_handles_non_string():
-    assert sentences(None) == [] or isinstance(sentences(None), list)
+    # port keeps the notebook's str() coercion: str(None) -> "None", 1 word -> dropped
+    assert sentences(None) == []
 
 
 def test_surface_features_counts():
