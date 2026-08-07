@@ -90,3 +90,13 @@ def test_unknown_category_is_400_with_valid_list():
 def test_validation_bad_stars():
     r = client.post("/score", json={"text": "ok", "stars": 9, "category": "Restaurants"})
     assert r.status_code == 422
+
+
+def test_score_returns_signals():
+    r = client.post("/score", json={
+        "text": "We paid $15 for 2 fresh salads! Honestly great value.",
+        "stars": 5, "category": "Restaurants"})
+    s = r.json()["signals"]
+    assert s["words"] == 10 and s["prices"] == 1 and s["numbers"] == 3
+    assert s["stars"] == 5 and s["rating_extreme"] == 2
+    assert -1.0 <= s["tone"] <= 1.0

@@ -174,7 +174,17 @@ def create_app(scorer) -> FastAPI:
                       if t.startswith("Cover ") else None)
             tip_objs.append({"kind": kind, "aspect": aspect, "text": t,
                               **_friendly(kind, aspect, t)})
-        return {"score": prob, "readable": readable, "aspects": aspects, "tips": tip_objs}
+        signals = {
+            "words": int(surf["word_count"]),
+            "sentences": int(surf["sent_count"]),
+            "prices": int(surf["dollar_count"]),
+            "numbers": int(surf["digit_count"]),
+            "tone": round(float(surf["sentiment"]), 2),
+            "stars": req.stars,
+            "rating_extreme": abs(req.stars - 3),
+        }
+        return {"score": prob, "readable": readable, "aspects": aspects, "tips": tip_objs,
+                "signals": signals}
 
     return api
 
