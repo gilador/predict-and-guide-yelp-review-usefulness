@@ -1,6 +1,9 @@
 """Regenerates demo/businesses.json from the local Yelp Open Dataset. The output file is
 gitignored on purpose - dataset content must not be committed; run once per machine.
 
+Curated to one venue per distinct applicability signature (which of price/logistics/ambience
+count as advice), so the demo's business switch always changes the Guide.
+
 Usage:
     ~/.venvs/guide-demo-yelp/bin/python demo/make_businesses.py [--out PATH]
 
@@ -21,8 +24,7 @@ MIN_REVIEW_COUNT = 80
 MAX_NAME_LEN = 28
 
 WANTED_SLOTS = [
-    "Restaurants", "Coffee & Tea", "Bars", "Hair Salons", "Nail Salons",
-    "Hotels", "Auto Repair", "Grocery", "Pet Groomers", "Plumbing",
+    "Restaurants", "Hair Salons", "Auto Repair", "Plumbing",
 ]
 
 
