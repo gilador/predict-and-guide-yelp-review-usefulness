@@ -104,6 +104,39 @@ def test_score_returns_signals():
     assert -1.0 <= s["tone"] <= 1.0
 
 
+def test_score_accepts_full_categories_string():
+    r = client.post("/score", json={
+        "text": "The pipes were fixed fast and the plumber explained everything clearly.",
+        "stars": 5, "categories": "Local Services, Plumbing"})
+    assert r.status_code == 200
+    body = r.json()
+    assert body["aspects"]["food"] == "not_applicable"      # Plumbing: food not advice
+    assert body["aspects"]["service"] in ("covered", "missing")
+
+
+def test_score_unrated_categories_string_all_not_applicable():
+    r = client.post("/score", json={
+        "text": "A perfectly normal sentence about something with enough words.",
+        "stars": 3, "categories": "Basket Weaving, Underwater"})
+    assert r.status_code == 200
+    assert all(v == "not_applicable" for v in r.json()["aspects"].values())
+
+
+def test_score_requires_category_or_categories():
+    r = client.post("/score", json={"text": "hello there my friend", "stars": 3})
+    assert r.status_code == 422
+
+
+def test_businesses_endpoint():
+    import app as app_module
+    if not app_module.BUSINESSES_PATH.exists():
+        pytest.skip("businesses.json not generated - run demo/make_businesses.py")
+    r = client.get("/businesses")
+    bs = r.json()["businesses"]
+    assert len(bs) == 10
+    assert all(b["name"] and "," in b["categories"] for b in bs)
+
+
 def test_examples_endpoint():
     if not app_module.EXAMPLES_PATH.exists():
         pytest.skip("examples.json not generated on this machine - run demo/make_examples.py")

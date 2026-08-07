@@ -5,12 +5,13 @@ from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 from guide import ASPECT_ORDER, applicable_aspects, guide_tips, surface_features, tip_kind
 
 STATIC_DIR = Path(__file__).resolve().parent / "static"
 EXAMPLES_PATH = Path(__file__).resolve().parent / "examples.json"
+BUSINESSES_PATH = Path(__file__).resolve().parent / "businesses.json"
 
 # Presentation layer: the science stays byte-exact in guide.py (parity-locked);
 # these map each raw tip to what the demo panel says. Only price quotes a number -
@@ -90,7 +91,14 @@ FRIENDLY_FIXED = {
 class ScoreRequest(BaseModel):
     text: str = Field(max_length=20_000)
     stars: int = Field(ge=1, le=5)
-    category: str
+    category: str | None = None
+    categories: str | None = None
+
+    @model_validator(mode="after")
+    def _require_category_or_categories(self):
+        if not (self.category or self.categories):
+            raise ValueError("either 'category' or 'categories' is required")
+        return self
 
 
 def create_app(scorer) -> FastAPI:
@@ -100,6 +108,7 @@ def create_app(scorer) -> FastAPI:
     gates = bundle["gates"]
     lift = bundle["lift"]
     examples = json.loads(EXAMPLES_PATH.read_text()) if EXAMPLES_PATH.exists() else []
+    businesses = json.loads(BUSINESSES_PATH.read_text()) if BUSINESSES_PATH.exists() else []
 
     def _friendly(kind, aspect, text):
         if kind == "aspect":
@@ -152,15 +161,22 @@ def create_app(scorer) -> FastAPI:
         return {"categories": toks,
                 "default": "Restaurants" if "Restaurants" in rates else toks[0]}
 
+    @api.get("/businesses")
+    def get_businesses():
+        return {"businesses": businesses}
+
     @api.post("/score")
     def score(req: ScoreRequest):
-        if req.category not in rates:
-            raise HTTPException(status_code=400, detail=(
-                f"unknown category {req.category!r}; valid: {sorted(rates)}"))
+        full_categories = req.categories if req.categories else None
+        if full_categories is None:
+            if req.category not in rates:
+                raise HTTPException(status_code=400, detail=(
+                    f"unknown category {req.category!r}; valid: {sorted(rates)}"))
+        cats = full_categories if full_categories is not None else req.category
         cov, readable = scorer.coverage(req.text)
         prob = scorer.score(req.text, req.stars)
 
-        applicable = set(applicable_aspects(req.category, bundle))
+        applicable = set(applicable_aspects(cats, bundle))
         if readable:
             aspects = {a: ("not_applicable" if a not in applicable
                            else ("covered" if cov[a] else "missing"))
@@ -169,7 +185,7 @@ def create_app(scorer) -> FastAPI:
             aspects = {a: "not_applicable" for a in ASPECT_ORDER}
 
         surf = surface_features(req.text, scorer.char_len_cap)
-        row = {"text": req.text, "categories": req.category, "stars": float(req.stars),
+        row = {"text": req.text, "categories": cats, "stars": float(req.stars),
                **{f"asp_{a}": cov[a] for a in ASPECT_ORDER},
                **{k: surf[k] for k in
                   ["word_count", "dollar_count", "digit_count", "sentiment"]}}

@@ -78,6 +78,7 @@
       <div class="rating-label">Your rating</div>
       <div class="controls">
         <span class="stars" id="stars"></span>
+        <span class="rating-label" id="businessLabel">Reviewing:</span>
         <select id="category"></select>
         <span class="spin" id="spin">scoring…</span>
       </div>
@@ -100,7 +101,7 @@ const SIGNAL_LABELS = [
   ["words", "Words"], ["sentences", "Sentences"], ["prices", "Prices ($)"],
   ["numbers", "Numbers"], ["tone", "Tone"], ["stars", "Stars"],
 ];
-let stars = 4, controller = null, timer = null;
+let stars = 4, controller = null, timer = null, businessMode = false;
 
 const $ = id => document.getElementById(id);
 
@@ -188,10 +189,13 @@ async function refresh() {
   controller = new AbortController();
   $("spin").classList.add("on");
   try {
+    const payload = businessMode
+      ? {text, stars, categories: $("category").selectedOptions[0].dataset.categories}
+      : {text, stars, category: $("category").value};
     const r = await fetch("/score", {
       method: "POST", headers: {"Content-Type": "application/json"},
       signal: controller.signal,
-      body: JSON.stringify({text, stars, category: $("category").value})});
+      body: JSON.stringify(payload)});
     if (!r.ok) throw new Error(await r.text());
     const b = await r.json();
     $("scoreNum").textContent = (100 * b.score).toFixed(1) + "%";
@@ -212,9 +216,15 @@ function useExample(ex) {
   $("draft").value = ex.text;
   stars = ex.stars;
   renderStars();
-  const hasCategory = Array.from($("category").options)
-    .some(o => o.value === ex.category);
-  if (ex.category && hasCategory) $("category").value = ex.category;
+  if (businessMode) {
+    const opt = Array.from($("category").options)
+      .find(o => (o.dataset.categories || "").includes("Restaurants"));
+    if (opt) $("category").value = opt.value;
+  } else {
+    const hasCategory = Array.from($("category").options)
+      .some(o => o.value === ex.category);
+    if (ex.category && hasCategory) $("category").value = ex.category;
+  }
   schedule(0);
 }
 
@@ -235,12 +245,26 @@ $("category").addEventListener("change", () => schedule(0));
 
 (async () => {
   renderStars(); renderChips(null); renderSignals(null);
-  const r = await fetch("/categories"); const b = await r.json();
-  for (const t of b.categories) {
-    const o = document.createElement("option");
-    o.value = o.textContent = t; $("category").appendChild(o);
+
+  const br = await fetch("/businesses"); const bb = await br.json();
+  if (bb.businesses && bb.businesses.length) {
+    businessMode = true;
+    for (const biz of bb.businesses) {
+      const o = document.createElement("option");
+      o.value = o.textContent = biz.name;
+      o.dataset.categories = biz.categories;
+      $("category").appendChild(o);
+    }
+    $("category").value = bb.businesses[0].name;
+  } else {
+    businessMode = false;
+    const r = await fetch("/categories"); const b = await r.json();
+    for (const t of b.categories) {
+      const o = document.createElement("option");
+      o.value = o.textContent = t; $("category").appendChild(o);
+    }
+    $("category").value = b.default;
   }
-  $("category").value = b.default;
 
   const er = await fetch("/examples"); const eb = await er.json();
   renderExampleChips(eb.examples);
