@@ -92,6 +92,7 @@
     </div>
     <div class="signals-heading" id="signalsHeading">What the model reads</div>
     <div class="signals" id="signals"></div>
+    <div id="droppedHint" style="display:none; font-size:12px; color:#cc7a00; margin-top:6px;"></div>
     <div class="signals-heading">What the draft covers</div>
     <div class="chips" id="chips"></div>
     <div id="tips"></div>
@@ -188,7 +189,7 @@ async function refresh() {
   const text = $("draft").value;
   if (!text.trim()) {
     $("dial").classList.add("dim"); $("scoreNum").textContent = "—";
-    renderChips(null); renderTips([]); renderSignals(null); return;
+    renderChips(null); renderTips([]); renderSignals(null); $("droppedHint").style.display = "none"; return;
   }
   controller = new AbortController();
   $("spin").classList.add("on");
@@ -207,8 +208,18 @@ async function refresh() {
     renderChips(b.readable ? b.aspects : null, b.suggestable);
     renderTips(b.tips);
     renderSignals(b.signals);
+    if (b.signals.dropped_sentences > 0) {
+      const n = b.signals.dropped_sentences;
+      $("droppedHint").textContent = n === 1
+        ? "1 short sentence was not read by the detector (needs at least 3 words)"
+        : `${n} short sentences were not read by the detector (each needs at least 3 words)`;
+      $("droppedHint").style.display = "";
+    } else {
+      $("droppedHint").style.display = "none";
+    }
   } catch (e) {
     if (e.name !== "AbortError") console.error(e);
+    $("droppedHint").style.display = "none";
   } finally {
     $("spin").classList.remove("on");
   }

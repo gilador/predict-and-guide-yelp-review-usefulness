@@ -163,3 +163,13 @@ def test_examples_endpoint():
     assert len(ex) >= 3
     for e in ex:
         assert e["text"] and 1 <= e["stars"] <= 5 and e["category"] and e["label"]
+
+
+def test_signals_dropped_sentences():
+    r = client.post("/score", json={"text": "Great food here! Yum.", "stars": 4,
+                                    "category": "Restaurants"})
+    s = r.json()["signals"]
+    assert s["dropped_sentences"] == 1          # "Yum." is under 3 words
+    r2 = client.post("/score", json={"text": "The staff were very friendly to us.",
+                                     "stars": 4, "category": "Restaurants"})
+    assert r2.json()["signals"]["dropped_sentences"] == 0

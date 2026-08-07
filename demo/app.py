@@ -3,6 +3,7 @@ this file only shapes requests and responses."""
 import json
 from pathlib import Path
 
+import nltk
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field, model_validator
@@ -206,6 +207,7 @@ def create_app(scorer) -> FastAPI:
             "tone": round(float(surf["sentiment"]), 2),
             "stars": req.stars,
             "rating_extreme": abs(req.stars - 3),
+            "dropped_sentences": max(0, len(nltk.sent_tokenize(str(req.text))) - len(sentences(req.text))),
         }
         suggestable = [a for a in ASPECT_ORDER if bundle["lift"].get(a, 0) > 0]
         return {"score": prob, "readable": readable, "aspects": aspects, "tips": tip_objs,
