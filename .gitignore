@@ -37,3 +37,4 @@ yelp_usefulness_project-*.ipynb
 *.gdoc
 yelp_usefulness_project.ipynb.bak*
 .venv/
+demo/artifacts/

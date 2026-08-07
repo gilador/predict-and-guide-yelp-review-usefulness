@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+pydantic>=2
+sentence-transformers
+transformers>=4.48
+torch
+scikit-learn
+pandas
+numpy
+nltk
+joblib
+pytest
+httpx
