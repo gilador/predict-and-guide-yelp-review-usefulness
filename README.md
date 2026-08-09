@@ -19,11 +19,32 @@ so the effect cannot be explained by "you added words".
 | Path | |
 | :--- | :--- |
 | `yelp_usefulness_project.ipynb` | the whole pipeline, Stages 0–8 |
+| `demo/` | the live web app — RQ2's product loop, running (see below) |
 | `docs/superpowers/specs/` | the design: gaps identified, decisions taken, what is out of scope |
 | `docs/superpowers/plans/` | the implementation plan the notebook was built from |
 | `docs/labelling/` | the aspect-annotation protocol and its artifacts |
 
 The Yelp dataset is **not** redistributed here. The notebook downloads it via `kagglehub`.
+
+## Live demo — the Guide loop, running
+
+`demo/` is a local FastAPI + single-page app: type a review, and the calibrated
+write-time scorer (Stage 6.5c) rescores it live while the Guide flags which applicable
+aspects are missing and suggests concrete edits. It serves the **write-time** chain
+(AUC 0.7171), not the higher-scoring snapshot model — the honest scorer for a claim about
+submit-time advice.
+
+Two rules from the research are enforced in the product, not just described:
+
+- **Suggestions fire only where the measured lift is positive.** Food and service
+  measured negative lift, so the app never recommends them — price is the one robustly
+  positive tip, and it is the only one that quotes a number.
+- **The venue gates the advice.** A business's Yelp categories decide which aspects count
+  (Stage 3.6), so the plumber is never told to describe the food.
+
+Model artifacts and verbatim review text are **not** committed (dataset license); the
+notebook's Stage 8.4-demo cell exports the bundle, and `demo/make_*.py` regenerate the
+sample data per machine. Setup and run instructions are in [`demo/README.md`](demo/README.md).
 
 ## Approach
 
